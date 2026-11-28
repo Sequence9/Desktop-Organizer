@@ -61,11 +61,11 @@ def organize():
             skipped_count += 1
             continue
 
-        if not destination_folder.exists():
-            destination_folder.mkdir()
-            created_folders.add(destination_folder)
-
         try:
+            if not destination_folder.exists():
+                destination_folder.mkdir()
+                created_folders.add(destination_folder)
+
             shutil.move(str(source), str(destination))
         except OSError:
             skipped_count += 1
